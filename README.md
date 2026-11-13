@@ -32,6 +32,8 @@ cd beg2dither
 cargo run --release --locked
 ```
 
+If you're using NixOS enter nix-shell to attach dependencies.
+
 ## Update
 
 If you installed from crates.io you can update.<br>
