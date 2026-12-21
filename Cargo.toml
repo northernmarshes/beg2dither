@@ -1,6 +1,6 @@
 [package]
 name = "beg2dither"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 license = "MIT"
 authors = ["Edna Baud <ednabaud@gmail.com>"]
@@ -21,4 +21,4 @@ dithers = "0.1.0"
 image = "0.25.10"
 ratatui = "0.30.2"
 ratatui-explorer = "0.3.0"
-ratatui-image = "11.0.6"
+ratatui-image = "12.0.0"
