@@ -209,18 +209,33 @@ impl App {
             width,
             height,
         } = image;
-        self.snackbar = "Image saved as 'b2d_output.png' :3".to_string();
-        let path_exists = PathBuf::from("b2d_output.png").exists();
+        self.snackbar = "Image saved as 'b2d_output_0.png' :3".to_string();
+        let path_exists = PathBuf::from("b2d_output_0.png").exists();
         if path_exists {
-            self.snackbar = "File 'b2d_output.png' already exists".to_string();
+            let mut counter = 1;
+            while PathBuf::from(self.append_filename(counter)).exists() {
+                counter += 1;
+            }
+            let filename = self.append_filename(counter);
+            save_image(buffer.clone(), PathBuf::from(&filename), width, height);
+            let message = format!("Image saved as {} :3", &filename);
+            self.snackbar = message;
+            // self.snackbar = "File 'b2d_output.png' already exists".to_string();
         } else {
             save_image(
                 buffer.clone(),
-                PathBuf::from("b2d_output.png"),
+                PathBuf::from("b2d_output_0.png"),
                 width,
                 height,
             );
         }
+    }
+
+    // Generate filenames with appending numbers
+    pub fn append_filename(&self, c: i32) -> String {
+        let counter: &String = &c.to_string();
+        let filename: String = format!("b2d_output_{}.png", counter,);
+        filename
     }
 
     // Get file explorer showing only pictures and directories
